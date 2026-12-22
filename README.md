@@ -3,6 +3,7 @@
 Needs Go 1.24+ and a Microsoft account that owns Minecraft.
 
     go mod tidy
+    go mod init
     go run . -remote your.server.ip:19132
 
 1. Open the sign-in link printed on first run.
