@@ -1,8 +1,10 @@
 # ToolProxy: Bedrock proxy with NBT editor
 
-<div style="text-align: center">
-    <img src="https://raw.githubusercontent.com/HollowKnightttt/toolproxy-for-mcpe/refs/heads/main/icon.png" align="center" style="width: 100px;">
-</div>
+<div align="center">
+  <a href="https://github.com/HollowKnightttt/toolproxy-for-mcpe">
+    <img src="https://raw.githubusercontent.com/HollowKnightttt/toolproxy-for-mcpe/refs/heads/main/icon.png" alt="Logo" width="80" height="80">
+  </a>
+
 Needs Go 1.24+ and a Microsoft account that owns Minecraft.
 
     go mod tidy
