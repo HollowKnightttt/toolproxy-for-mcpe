@@ -4,7 +4,7 @@
   <a href="https://github.com/HollowKnightttt/toolproxy-for-mcpe">
     <img src="https://raw.githubusercontent.com/HollowKnightttt/toolproxy-for-mcpe/refs/heads/main/icon.png" alt="Logo" width="80" height="80">
   </a>
-
+</div>
 Needs Go 1.24+ and a Microsoft account that owns Minecraft.
 
     go mod tidy
