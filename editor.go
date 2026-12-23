@@ -27,15 +27,33 @@ type Editor struct {
 	mu             sync.Mutex
 	entries        map[string]*entry
 	client, server *minecraft.Conn
+
+	// Settings, kept when you rejoin.
+	xray      bool
+	fly       int // speed multiplier, 0 is off
+	watermark string
+	// Per connection.
+	abilities *protocol.AbilityData // as the server last sent them
+	flying    bool
 }
 
-func newEditor() *Editor { return &Editor{entries: map[string]*entry{}} }
+func newEditor() *Editor {
+	return &Editor{entries: map[string]*entry{}, watermark: defaultWatermark}
+}
 
 func (e *Editor) attach(client, server *minecraft.Conn) {
 	e.mu.Lock()
 	defer e.mu.Unlock()
 	e.client, e.server = client, server
 	e.entries = map[string]*entry{}
+	e.abilities, e.flying = nil, false
+	if e.xray {
+		if server.GameData().UseBlockNetworkIDHashes {
+			_ = e.nightVision(true)
+		} else {
+			fmt.Println("xray cannot work on this server (it does not use hashed block IDs)")
+		}
+	}
 }
 
 // clone deep-copies an NBT compound so edits never touch live packets.
@@ -114,6 +132,9 @@ const help = `commands:
   push <id> client|server
   enchant <hotbar 1-9> <name|number> [level]
   fastmine on [level 1-5] | fastmine off
+  xray on|off
+  fly on [speed 1-10] | fly off
+  watermark on | off | <text>
 paths use dots, e.g. display.Name or ench.0.lvl`
 
 func (e *Editor) console() {
@@ -138,6 +159,15 @@ func (e *Editor) run(line string) error {
 	}
 	if f[0] == "enchant" {
 		return e.enchant(f[1:])
+	}
+	if f[0] == "xray" {
+		return e.xrayCommand(f[1:])
+	}
+	if f[0] == "fly" {
+		return e.flyCommand(f[1:])
+	}
+	if f[0] == "watermark" {
+		return e.watermarkCommand(f[1:])
 	}
 	if f[0] == "list" {
 		ids := make([]string, 0, len(e.entries))
